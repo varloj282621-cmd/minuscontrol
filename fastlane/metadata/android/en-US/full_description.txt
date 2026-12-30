@@ -1,0 +1,13 @@
+MinusControl is a universal infrared remote for air conditioners, built for refrigeration and HVAC technicians.
+
+Search by brand and model, run the compatibility wizard that tries IR protocol families one by one ("it responded / no response, next"), and save the working profile per client and room. Favorites for up to 10 units, with editable names.
+
+Includes 21 IR protocol families and an offline catalog of brands sold in Brazil. Compatibility is by protocol family, not by exact model. On 2026-12-29 it was tested working on Midea, Carrier, Elgin and Agratto units; exact models are not recorded yet and not every family is proven on real hardware. Some brands are listed without a confirmed code, with a suggested trial order only.
+
+Controls depend on the family: power, temperature, cool/heat/auto/dry/fan modes, fan speed, swing, turbo, sleep and display.
+
+A phone with an infrared emitter is required to control a unit. Without one there is a simulation mode and an optional ESP32 bridge on the local network (not yet proven on hardware). IR learning is not possible without a receiver in the phone.
+
+No accounts, no ads, no tracking. Profiles and favorites stay on the device.
+
+Brand names are mentioned only to indicate compatibility. MinusControl is not affiliated with any manufacturer.
