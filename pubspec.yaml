@@ -1,0 +1,15 @@
+name: controle_agratto
+description: "MinusControl: controle remoto IR universal para ar-condicionado (Agratto, Elgin e principais marcas do Brasil)."
+publish_to: 'none'
+version: 2.2.0+4
+environment:
+  sdk: ^3.14.3
+dependencies:
+  flutter:
+    sdk: flutter
+  material_ui: ^1.1.0
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+flutter:
+  uses-material-design: true
