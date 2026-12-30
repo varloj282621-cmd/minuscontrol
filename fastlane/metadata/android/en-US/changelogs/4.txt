@@ -1,0 +1,1 @@
+Light vintage theme with new logo, favorites for up to 10 units, brand/model search and IR compatibility wizard. Tested working on Midea, Carrier, Elgin and Agratto on 2026-12-29 (exact models to be recorded).
