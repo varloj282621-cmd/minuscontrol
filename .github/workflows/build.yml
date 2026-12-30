@@ -1,0 +1,68 @@
+name: Build
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      # Bootstrap only: the initial import route accepted UTF-8 text, so the
+      # PNG/JAR assets arrived as one base64 tarball. Restore them as real
+      # binary files, remove the bundle, and commit the completed tree.
+      - name: Restore binary assets from initial import
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          if [ -f .github/binary-assets/COMPLETE ]; then
+            for chunk in .github/binary-assets/part-*.b64; do base64 -d "$chunk"; done | tar -xz
+            # Screenshots/icons were deduplicated in the bootstrap tarball.
+            for n in 1 2 3; do
+              case $n in 1) src=test/goldens/minuscontrol-v2.2-controle.png;; 2) src=test/goldens/minuscontrol-v2.2-favoritos.png;; 3) src=test/goldens/minuscontrol-v2.2-busca.png;; esac
+              mkdir -p docs/screenshots fastlane/metadata/android/pt-BR/images/phoneScreenshots fastlane/metadata/android/es/images/phoneScreenshots fastlane/metadata/android/en-US/images/phoneScreenshots
+              cp "$src" "docs/screenshots/$n-$(basename "$src" | sed 's/minuscontrol-v2.2-//')"
+              for loc in pt-BR es en-US; do cp "$src" "fastlane/metadata/android/$loc/images/phoneScreenshots/$n.png"; done
+            done
+            # Normalize screenshot names to the kit layout.
+            mv docs/screenshots/1-controle.png docs/screenshots/1-controle.png 2>/dev/null || true
+            mv docs/screenshots/2-favoritos.png docs/screenshots/2-favoritos.png 2>/dev/null || true
+            mv docs/screenshots/3-busca.png docs/screenshots/3-busca.png 2>/dev/null || true
+            for loc in pt-BR es en-US; do mkdir -p "fastlane/metadata/android/$loc/images"; cp assets/branding/MinusControl-icone-vintage.png "fastlane/metadata/android/$loc/images/icon.png"; done
+            rm -r .github/binary-assets
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -A
+            git commit -m "Restore binary assets (icons, screenshots, Gradle wrapper)"
+            git push
+          fi
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: flutter analyze
+      - run: flutter test
+      - run: flutter build apk --release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: minuscontrol-release-apk
+          path: build/app/outputs/flutter-apk/app-release.apk
+      - name: Tag v2.2.0 if missing
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          if git rev-parse v2.2.0 >/dev/null 2>&1; then
+            echo "Tag v2.2.0 already exists."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git tag -a v2.2.0 -m "MinusControl v2.2.0"
+          git push origin v2.2.0
