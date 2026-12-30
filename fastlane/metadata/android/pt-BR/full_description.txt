@@ -1,0 +1,13 @@
+MinusControl é um controle remoto infravermelho universal para ar-condicionado, feito para técnicos de refrigeração e climatização.
+
+Busque por marca e modelo, rode o assistente de compatibilidade que testa famílias de protocolo IR uma a uma ("respondeu / não respondeu, próximo") e guarde o perfil que funcionou por cliente e sala. Área de favoritos para até 10 equipamentos, com nome editável.
+
+Inclui 21 famílias de protocolo IR e catálogo offline de marcas vendidas no Brasil. A compatibilidade é por família de protocolo, não por modelo exato. Em 2026-12-29 foi provado em equipamentos Midea, Carrier, Elgin e Agratto; os modelos exatos ainda não foram registrados e nem todas as famílias estão provadas em aparelho real. Algumas marcas estão no catálogo sem código confirmado, apenas com ordem de teste sugerida.
+
+Controle conforme a família: ligar/desligar, temperatura, frio/calor/auto/seco/ventilador, velocidade do ventilador, swing, turbo, sleep e display.
+
+Precisa de telefone com emissor infravermelho para comandar o aparelho. Sem emissor, há modo simulação e ponte opcional ESP32 na rede local (ainda não provada em hardware). Aprendizado IR não é possível sem receptor no telefone.
+
+Sem contas, sem anúncios, sem rastreamento. Perfis e favoritos ficam no aparelho.
+
+Nomes de marcas são citados apenas para indicar compatibilidade. MinusControl não é afiliado a nenhum fabricante.
