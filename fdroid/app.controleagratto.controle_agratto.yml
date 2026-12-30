@@ -1,0 +1,39 @@
+# DRAFT for fdroiddata — do not submit until every REPLACE_ME is filled
+# with the real public repository, author email and the full commit hash
+# of the v2.2.0 tag. Listing texts/screenshots come from
+# fastlane/metadata/android/ in the app repository.
+Categories:
+  - Connectivity
+License: GPL-3.0-or-later
+AuthorName: Carlos Vera / Grupo Associar
+AuthorEmail: REPLACE_ME_PUBLIC_EMAIL
+SourceCode: https://github.com/varloj282621-cmd/minuscontrol
+IssueTracker: https://github.com/varloj282621-cmd/minuscontrol/issues
+
+AutoName: MinusControl
+RepoType: git
+Repo: https://github.com/varloj282621-cmd/minuscontrol.git
+
+Builds:
+  - versionName: 2.2.0
+    versionCode: 4
+    commit: REPLACE_ME_FULL_COMMIT_HASH_OF_TAG_v2.2.0
+    output: build/app/outputs/flutter-apk/app-release.apk
+    srclibs:
+      - flutter@stable
+    prebuild:
+      - git -C $$flutter$$ checkout -f 3.50.3
+      - export PUB_CACHE=$(pwd)/.pub-cache
+      - $$flutter$$/bin/flutter config --no-analytics
+      - $$flutter$$/bin/flutter pub get
+    scandelete:
+      - .pub-cache
+    build:
+      - export PUB_CACHE=$(pwd)/.pub-cache
+      - $$flutter$$/bin/flutter build apk --release
+
+AutoUpdateMode: Version v%v
+UpdateCheckMode: Tags
+UpdateCheckData: pubspec.yaml|version:\s.+\+(\d+)|.|version:\s(.+)\+
+CurrentVersion: 2.2.0
+CurrentVersionCode: 4
